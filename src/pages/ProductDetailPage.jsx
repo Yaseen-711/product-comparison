@@ -1,11 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCompare } from '../context/CompareContext';
-import {
-  createPriceAlert,
-  fetchProductBySlug,
-  fetchProductsByCategory,
-} from '../lib/catalogApi';
+import { fetchProductBySlug, fetchProductsByCategory } from '../lib/catalogApi';
 import {
   formatPrice,
   getDefaultVariant,
@@ -19,12 +15,12 @@ import PriceHistoryChart from '../components/PriceHistoryChart';
 export default function ProductDetailPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { user, setAuthModalOpen, isInCompare, toggleCompare } = useCompare();
+  const { isInCompare, toggleCompare, addPriceAlertLocal } = useCompare();
 
   const [product, setProduct] = useState(null);
   const [alternatives, setAlternatives] = useState([]);
   const [selectedVariantId, setSelectedVariantId] = useState(null);
-  const [targetDollars, setTargetDollars] = useState('');
+  const [targetInr, setTargetInr] = useState('');
   const [alertMsg, setAlertMsg] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -39,7 +35,7 @@ export default function ProductDetailPage() {
         const defVar = getDefaultVariant(found);
         setSelectedVariantId(defVar?.id || null);
         const low = getLowestPriceInfo(found, defVar).priceCents;
-        if (low) setTargetDollars(String(Math.round((low * 0.9) / 100)));
+        if (low) setTargetInr(String(Math.round((low * 0.9) / 100)));
 
         const peers = await fetchProductsByCategory(found.category_slug);
         if (active) {
@@ -84,19 +80,12 @@ export default function ProductDetailPage() {
     (a, b) => (a.display_order || 0) - (b.display_order || 0)
   );
 
-  async function handleAlertSubmit(e) {
+  function handleAlertSubmit(e) {
     e.preventDefault();
-    if (!user) {
-      setAuthModalOpen(true);
-      return;
-    }
-    try {
-      const cents = Math.round(Number(targetDollars) * 100);
-      await createPriceAlert(user.id, product.id, cents);
-      setAlertMsg(`Alert active! We'll notify you if price drops below ${formatPrice(cents)}.`);
-    } catch (err) {
-      setAlertMsg(err.message);
-    }
+    const paise = Math.round(Number(targetInr) * 100);
+    if (!paise || paise <= 0) return;
+    addPriceAlertLocal(product, paise);
+    setAlertMsg(`Price alert saved for below ${formatPrice(paise)}!`);
   }
 
   return (
@@ -226,11 +215,11 @@ export default function ProductDetailPage() {
               <input
                 type="number"
                 className="input-control"
-                style={{ width: 150 }}
-                value={targetDollars}
-                onChange={(e) => setTargetDollars(e.target.value)}
-                min={10}
-                placeholder="Target $"
+                style={{ width: 160 }}
+                value={targetInr}
+                onChange={(e) => setTargetInr(e.target.value)}
+                min={500}
+                placeholder="Target ₹"
               />
               <button type="submit" className="btn btn-secondary btn-sm">
                 🔔 Set Price Alert

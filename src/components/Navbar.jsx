@@ -5,7 +5,7 @@ import { searchProducts } from '../lib/catalogApi';
 import { formatPrice, getLowestPriceInfo } from '../lib/compareHelpers';
 
 export default function Navbar() {
-  const { theme, toggleTheme, user, setAuthModalOpen, signOut, trayItems } = useCompare();
+  const { theme, toggleTheme, trayItems, savedComparisons } = useCompare();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [open, setOpen] = useState(false);
@@ -114,8 +114,8 @@ export default function Navbar() {
           <NavLink to={compareHref} className="nav-link">
             Compare {trayItems.length > 0 ? `(${trayItems.length})` : ''}
           </NavLink>
-          <NavLink to="/saved" className="nav-link hide-mobile">
-            Saved
+          <NavLink to="/saved" className="nav-link">
+            Saved {savedComparisons.length > 0 ? `(${savedComparisons.length})` : ''}
           </NavLink>
           <button
             type="button"
@@ -125,19 +125,6 @@ export default function Navbar() {
           >
             {theme === 'light' ? '🌙' : '☀️'}
           </button>
-          {user ? (
-            <button type="button" className="btn btn-secondary btn-sm" onClick={signOut}>
-              Sign Out
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => setAuthModalOpen(true)}
-            >
-              Sign In
-            </button>
-          )}
         </nav>
       </div>
     </header>

@@ -1,8 +1,8 @@
 // Comparison, pricing, and formatting helpers
 
-export function formatPrice(cents, currency = 'USD') {
+export function formatPrice(cents, currency = 'INR') {
   if (cents == null || Number.isNaN(cents)) return '—';
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency,
     maximumFractionDigits: 0,

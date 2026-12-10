@@ -1,5 +1,4 @@
-// Local fallback catalog mirroring 003_seed_data.sql
-// Used automatically if VITE_SUPABASE_ANON_KEY is not configured yet.
+// Local fallback catalog mirroring 003_seed_data.sql (All prices in INR paise)
 
 export const FALLBACK_CATEGORIES = [
   {
@@ -124,14 +123,14 @@ function makeProduct(cfg) {
         listings: cfg.listings.map((l, idx) => ({
           id: `${cfg.slug}-l${idx}`,
           retailer_name: l.store,
-          retailer_slug: l.store.toLowerCase().replace(/\s+/g, ''),
+          retailer_slug: l.store.toLowerCase().replace(/[^a-z0-9]/g, ''),
           trust_score: l.trust || 4.8,
           product_url: l.url,
           current_price_cents: l.price,
           original_price_cents: l.orig || l.price,
-          currency: 'USD',
+          currency: 'INR',
           in_stock: l.inStock ?? true,
-          shipping_text: l.ship || 'Free 2-day shipping',
+          shipping_text: l.ship || 'Free delivery across India',
           last_checked_at: new Date(now - 1800000).toISOString(),
           history: idx === 0 ? history : [],
         })),
@@ -173,9 +172,9 @@ export const FALLBACK_PRODUCTS = [
       os_updates_yrs: { raw: '6 yrs', num: 6 },
     },
     listings: [
-      { store: 'Amazon', price: 104900, orig: 109900, url: 'https://www.amazon.com', ship: 'Free Prime shipping' },
-      { store: 'Best Buy', price: 109900, orig: 109900, url: 'https://www.bestbuy.com', ship: 'Same-day store pickup' },
-      { store: 'Brand Direct', price: 109900, orig: 109900, url: 'https://www.apple.com', ship: 'Free next-day delivery' },
+      { store: 'Amazon.in', price: 11490000, orig: 12990000, url: 'https://www.amazon.in', ship: 'Free Prime 1-day delivery' },
+      { store: 'Flipkart', price: 11790000, orig: 12990000, url: 'https://www.flipkart.com', ship: 'Open-box delivery available' },
+      { store: 'Croma', price: 11990000, orig: 12990000, url: 'https://www.croma.com', ship: 'Store pickup available' },
     ],
   }),
   makeProduct({
@@ -209,8 +208,8 @@ export const FALLBACK_PRODUCTS = [
       os_updates_yrs: { raw: '7 yrs', num: 7 },
     },
     listings: [
-      { store: 'Amazon', price: 114900, orig: 129900, url: 'https://www.amazon.com', ship: 'Free Prime shipping' },
-      { store: 'Best Buy', price: 119900, orig: 129900, url: 'https://www.bestbuy.com', ship: 'Free 2-day shipping' },
+      { store: 'Amazon.in', price: 11999900, orig: 12999900, url: 'https://www.amazon.in', ship: 'Free Prime delivery' },
+      { store: 'Croma', price: 12499900, orig: 12999900, url: 'https://www.croma.com', ship: 'Express store delivery' },
     ],
   }),
   makeProduct({
@@ -244,8 +243,8 @@ export const FALLBACK_PRODUCTS = [
       os_updates_yrs: { raw: '7 yrs', num: 7 },
     },
     listings: [
-      { store: 'Amazon', price: 89900, orig: 109900, url: 'https://www.amazon.com' },
-      { store: 'Best Buy', price: 94900, orig: 109900, url: 'https://www.bestbuy.com' },
+      { store: 'Flipkart', price: 9499900, orig: 10999900, url: 'https://www.flipkart.com' },
+      { store: 'Croma', price: 9999900, orig: 10999900, url: 'https://www.croma.com' },
     ],
   }),
   makeProduct({
@@ -279,8 +278,8 @@ export const FALLBACK_PRODUCTS = [
       os_updates_yrs: { raw: '4 yrs', num: 4 },
     },
     listings: [
-      { store: 'Amazon', price: 84900, orig: 89900, url: 'https://www.amazon.com' },
-      { store: 'Best Buy', price: 89900, orig: 89900, url: 'https://www.bestbuy.com' },
+      { store: 'Amazon.in', price: 6699900, orig: 6999900, url: 'https://www.amazon.in' },
+      { store: 'Croma', price: 6999900, orig: 6999900, url: 'https://www.croma.com' },
     ],
   }),
   makeProduct({
@@ -313,7 +312,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'IP68' },
       os_updates_yrs: { raw: '6 yrs', num: 6 },
     },
-    listings: [{ store: 'Amazon', price: 74900, orig: 79900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Flipkart', price: 7190000, orig: 7990000, url: 'https://www.flipkart.com' }],
   }),
   makeProduct({
     category: 'smartphones',
@@ -345,7 +344,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'IP68' },
       os_updates_yrs: { raw: '7 yrs', num: 7 },
     },
-    listings: [{ store: 'Amazon', price: 72900, orig: 79900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 7399900, orig: 8099900, url: 'https://www.amazon.in' }],
   }),
   makeProduct({
     category: 'smartphones',
@@ -356,8 +355,8 @@ export const FALLBACK_PRODUCTS = [
     image: 'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=600&q=80',
     year: 2024,
     sku: '128GB / Obsidian',
-    bestFor: ['Best Under $500', 'Budget Camera', 'Students'],
-    pros: ['Best camera under $500', '120Hz OLED screen at mid-range price', '7 years of OS updates'],
+    bestFor: ['Best Under ₹45,000', 'Budget Camera', 'Students'],
+    pros: ['Best camera under ₹45,000', '120Hz OLED screen at mid-range price', '7 years of OS updates'],
     cons: ['Slow 18W wired charging', 'Thick screen bezels', 'No telephoto camera'],
     scores: { performance: 78, display: 85, battery: 81, camera: 89, value: 97 },
     specs: {
@@ -377,7 +376,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'IP67' },
       os_updates_yrs: { raw: '7 yrs', num: 7 },
     },
-    listings: [{ store: 'Amazon', price: 39900, orig: 49900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Flipkart', price: 3799900, orig: 5299900, url: 'https://www.flipkart.com' }],
   }),
   makeProduct({
     category: 'smartphones',
@@ -409,7 +408,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'IP54' },
       os_updates_yrs: { raw: '3 yrs', num: 3 },
     },
-    listings: [{ store: 'Amazon', price: 36900, orig: 39900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Flipkart', price: 2499900, orig: 2799900, url: 'https://www.flipkart.com' }],
   }),
 
   // LAPTOPS
@@ -442,8 +441,8 @@ export const FALLBACK_PRODUCTS = [
       ram_upgradable: { raw: 'No', bool: false },
     },
     listings: [
-      { store: 'Amazon', price: 94900, orig: 99900, url: 'https://www.amazon.com' },
-      { store: 'Best Buy', price: 99900, orig: 99900, url: 'https://www.bestbuy.com' },
+      { store: 'Amazon.in', price: 9290000, orig: 9990000, url: 'https://www.amazon.in' },
+      { store: 'Croma', price: 9690000, orig: 9990000, url: 'https://www.croma.com' },
     ],
   }),
   makeProduct({
@@ -474,7 +473,7 @@ export const FALLBACK_PRODUCTS = [
       ports: { raw: '3x TB5, HDMI 2.1, SDXC, MagSafe 3' },
       ram_upgradable: { raw: 'No', bool: false },
     },
-    listings: [{ store: 'Amazon', price: 184900, orig: 199900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 18490000, orig: 19990000, url: 'https://www.amazon.in' }],
   }),
   makeProduct({
     category: 'laptops',
@@ -504,7 +503,7 @@ export const FALLBACK_PRODUCTS = [
       ports: { raw: '2x Thunderbolt 4' },
       ram_upgradable: { raw: 'No', bool: false },
     },
-    listings: [{ store: 'Best Buy', price: 139900, orig: 159900, url: 'https://www.bestbuy.com' }],
+    listings: [{ store: 'Croma', price: 14999000, orig: 16999000, url: 'https://www.croma.com' }],
   }),
   makeProduct({
     category: 'laptops',
@@ -516,7 +515,7 @@ export const FALLBACK_PRODUCTS = [
     year: 2024,
     sku: '16GB / 1TB / Ponder Blue',
     bestFor: ['Best Value Windows', 'OLED Display', 'Everyday Work'],
-    pros: ['Vibrant 120Hz 3K OLED under $1,000', 'Includes HDMI 2.1, USB-A, and 2x Thunderbolt', 'Light 1.20 kg chassis'],
+    pros: ['Vibrant 120Hz 3K OLED under ₹95,000', 'Includes HDMI 2.1, USB-A, and 2x Thunderbolt', 'Light 1.20 kg chassis'],
     cons: ['Speakers are average', 'Keyboard flex under heavy pressure'],
     scores: { performance: 85, display: 92, battery: 88, portability: 94, value: 96 },
     specs: {
@@ -534,7 +533,7 @@ export const FALLBACK_PRODUCTS = [
       ports: { raw: '2x TB4, 1x USB-A, HDMI 2.1, 3.5mm' },
       ram_upgradable: { raw: 'No', bool: false },
     },
-    listings: [{ store: 'Best Buy', price: 89900, orig: 104900, url: 'https://www.bestbuy.com' }],
+    listings: [{ store: 'Amazon.in', price: 8999000, orig: 10999000, url: 'https://www.amazon.in' }],
   }),
   makeProduct({
     category: 'laptops',
@@ -564,7 +563,7 @@ export const FALLBACK_PRODUCTS = [
       ports: { raw: '2x TB4, 2x USB-A, HDMI 2.1, 3.5mm' },
       ram_upgradable: { raw: 'No', bool: false },
     },
-    listings: [{ store: 'Amazon', price: 164900, orig: 189900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 16999000, orig: 19499000, url: 'https://www.amazon.in' }],
   }),
   makeProduct({
     category: 'laptops',
@@ -594,7 +593,7 @@ export const FALLBACK_PRODUCTS = [
       ports: { raw: 'USB4, USB-C, 2x USB-A, HDMI 2.1, microSD' },
       ram_upgradable: { raw: 'No', bool: false },
     },
-    listings: [{ store: 'Best Buy', price: 129900, orig: 159900, url: 'https://www.bestbuy.com' }],
+    listings: [{ store: 'Flipkart', price: 13499000, orig: 15999000, url: 'https://www.flipkart.com' }],
   }),
   makeProduct({
     category: 'laptops',
@@ -624,7 +623,7 @@ export const FALLBACK_PRODUCTS = [
       ports: { raw: '4x Modular Expansion Card Slots' },
       ram_upgradable: { raw: 'Yes (Dual SO-DIMM)', bool: true },
     },
-    listings: [{ store: 'Brand Direct', price: 119900, orig: 124900, url: 'https://frame.work' }],
+    listings: [{ store: 'Brand Direct', price: 10499000, orig: 10999000, url: 'https://frame.work' }],
   }),
   makeProduct({
     category: 'laptops',
@@ -635,8 +634,8 @@ export const FALLBACK_PRODUCTS = [
     image: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=600&q=80',
     year: 2024,
     sku: '16GB / 512GB / Silver',
-    bestFor: ['Budget Under $700', 'Students', 'Home Office'],
-    pros: ['Strong performance-per-dollar under $700', 'Includes microSD, HDMI, and 2x USB-C', 'Lightweight 1.32 kg body'],
+    bestFor: ['Best Under ₹65,000', 'Students', 'Home Office'],
+    pros: ['Strong performance-per-rupee under ₹65,000', 'Includes microSD, HDMI, and 2x USB-C', 'Lightweight 1.32 kg body'],
     cons: ['Average 300-nit screen outdoors', 'Plastic touchpad feel'],
     scores: { performance: 80, display: 76, battery: 83, portability: 89, value: 96 },
     specs: {
@@ -654,7 +653,7 @@ export const FALLBACK_PRODUCTS = [
       ports: { raw: '2x TB4, 2x USB-A, HDMI, microSD' },
       ram_upgradable: { raw: 'No', bool: false },
     },
-    listings: [{ store: 'Amazon', price: 64900, orig: 79900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 5999000, orig: 7499000, url: 'https://www.amazon.in' }],
   }),
 
   // HEADPHONES
@@ -682,7 +681,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'None' },
       weight_g: { raw: '250 g', num: 250 },
     },
-    listings: [{ store: 'Amazon', price: 32800, orig: 39900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 2799000, orig: 3499000, url: 'https://www.amazon.in' }],
   }),
   makeProduct({
     category: 'headphones',
@@ -695,7 +694,7 @@ export const FALLBACK_PRODUCTS = [
     sku: 'White Smoke',
     bestFor: ['All-Day Comfort', 'Travel', 'Foldable Design'],
     pros: ['Tied for best ANC with ultra-plush earpads', 'Folds compactly into travel case', 'aptX Adaptive support'],
-    cons: ['24-hour battery trails Sony & Sennheiser', 'High $429 MSRP when not discounted'],
+    cons: ['24-hour battery trails Sony & Sennheiser', 'High ₹35,900 MSRP when not discounted'],
     scores: { sound: 89, anc: 98, battery: 84, comfort: 97, value: 82 },
     specs: {
       form_factor: { raw: 'Over-Ear Wireless' },
@@ -708,7 +707,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'None' },
       weight_g: { raw: '252 g', num: 252 },
     },
-    listings: [{ store: 'Best Buy', price: 37900, orig: 42900, url: 'https://www.bestbuy.com' }],
+    listings: [{ store: 'Croma', price: 3190000, orig: 3590000, url: 'https://www.croma.com' }],
   }),
   makeProduct({
     category: 'headphones',
@@ -721,7 +720,7 @@ export const FALLBACK_PRODUCTS = [
     sku: 'Midnight',
     bestFor: ['Apple Ecosystem', 'Transparency Mode', 'Build Luxury'],
     pros: ['Natural Transparency Mode is unmatched', 'Premium aluminum & stainless steel build', 'Instant switching across Mac, iPhone & iPad'],
-    cons: ['Heavy 386g weight on long flights', 'Smart Case leaves headband exposed', 'Expensive at $549'],
+    cons: ['Heavy 386g weight on long flights', 'Smart Case leaves headband exposed', 'Expensive at ₹59,900'],
     scores: { sound: 91, anc: 95, battery: 78, comfort: 82, value: 74 },
     specs: {
       form_factor: { raw: 'Over-Ear Wireless' },
@@ -734,7 +733,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'None' },
       weight_g: { raw: '386 g', num: 386 },
     },
-    listings: [{ store: 'Amazon', price: 49900, orig: 54900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 5490000, orig: 5990000, url: 'https://www.amazon.in' }],
   }),
   makeProduct({
     category: 'headphones',
@@ -760,7 +759,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'None' },
       weight_g: { raw: '293 g', num: 293 },
     },
-    listings: [{ store: 'Amazon', price: 26900, orig: 37900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 2299000, orig: 3499000, url: 'https://www.amazon.in' }],
   }),
   makeProduct({
     category: 'headphones',
@@ -786,7 +785,7 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'IP54' },
       weight_g: { raw: '50.8 g (w/ case)', num: 50.8 },
     },
-    listings: [{ store: 'Amazon', price: 18900, orig: 24900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Flipkart', price: 1899900, orig: 2490000, url: 'https://www.flipkart.com' }],
   }),
   makeProduct({
     category: 'headphones',
@@ -812,6 +811,6 @@ export const FALLBACK_PRODUCTS = [
       ip_rating: { raw: 'IPX4' },
       weight_g: { raw: '50.8 g (w/ case)', num: 50.8 },
     },
-    listings: [{ store: 'Amazon', price: 22800, orig: 29900, url: 'https://www.amazon.com' }],
+    listings: [{ store: 'Amazon.in', price: 1999000, orig: 2499000, url: 'https://www.amazon.in' }],
   }),
 ];

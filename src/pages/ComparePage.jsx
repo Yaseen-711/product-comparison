@@ -1,18 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useCompare } from '../context/CompareContext';
-import {
-  fetchAllProducts,
-  fetchSpecDefinitions,
-  saveComparison,
-} from '../lib/catalogApi';
+import { fetchAllProducts, fetchSpecDefinitions } from '../lib/catalogApi';
 import { sortSlugsCanonical } from '../lib/compareHelpers';
 import SpecMatrix from '../components/SpecMatrix';
 
 export default function ComparePage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { trayItems, user, setAuthModalOpen } = useCompare();
+  const { trayItems, saveComparisonLocal } = useCompare();
 
   const [allCatalog, setAllCatalog] = useState([]);
   const [specDefs, setSpecDefs] = useState([]);
@@ -70,23 +66,15 @@ export default function ComparePage() {
     updateSlugs([...activeSlugs, slug]);
   }
 
-  async function handleSaveComparison() {
-    if (!user) {
-      setAuthModalOpen(true);
-      return;
-    }
+  function handleSaveComparison() {
     if (comparedProducts.length < 2) return;
     const title = comparedProducts.map((p) => p.name).join(' vs ');
-    try {
-      await saveComparison(
-        user.id,
-        title,
-        comparedProducts.map((p) => p.slug)
-      );
-      setSaveMessage('Saved to your account!');
-    } catch (err) {
-      setSaveMessage(err.message);
-    }
+    saveComparisonLocal(
+      title,
+      comparedProducts.map((p) => p.slug)
+    );
+    setSaveMessage('Saved! View it anytime in the Saved tab.');
+    setTimeout(() => setSaveMessage(''), 3000);
   }
 
   function handleCopyLink() {

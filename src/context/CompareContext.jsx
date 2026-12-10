@@ -1,20 +1,24 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
 
 const CompareContext = createContext(null);
 const TRAY_KEY = 'specpulse_compare_tray_v1';
 const THEME_KEY = 'specpulse_theme_v1';
+const SAVED_COMPS_KEY = 'specpulse_saved_comparisons_v1';
+const PRICE_ALERTS_KEY = 'specpulse_price_alerts_v1';
+
+function readJson(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 export function CompareProvider({ children }) {
-  const [trayItems, setTrayItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem(TRAY_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
+  const [trayItems, setTrayItems] = useState(() => readJson(TRAY_KEY, []));
+  const [savedComparisons, setSavedComparisons] = useState(() => readJson(SAVED_COMPS_KEY, []));
+  const [priceAlerts, setPriceAlerts] = useState(() => readJson(PRICE_ALERTS_KEY, []));
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem(THEME_KEY) || 'light';
@@ -22,9 +26,6 @@ export function CompareProvider({ children }) {
       return 'light';
     }
   });
-
-  const [user, setUser] = useState(null);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -44,15 +45,20 @@ export function CompareProvider({ children }) {
   }, [trayItems]);
 
   useEffect(() => {
-    if (!isSupabaseConfigured || !supabase) return;
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data?.session?.user || null);
-    });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user || null);
-    });
-    return () => listener?.subscription?.unsubscribe();
-  }, []);
+    try {
+      localStorage.setItem(SAVED_COMPS_KEY, JSON.stringify(savedComparisons));
+    } catch {
+      // ignore storage errors
+    }
+  }, [savedComparisons]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PRICE_ALERTS_KEY, JSON.stringify(priceAlerts));
+    } catch {
+      // ignore storage errors
+    }
+  }, [priceAlerts]);
 
   function toggleTheme() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
@@ -88,9 +94,48 @@ export function CompareProvider({ children }) {
     setTrayItems([]);
   }
 
-  async function signOut() {
-    if (supabase) await supabase.auth.signOut();
-    setUser(null);
+  function saveComparisonLocal(title, productSlugs) {
+    const key = [...productSlugs].sort().join(',');
+    setSavedComparisons((prev) => {
+      if (prev.some((c) => [...(c.product_slugs || [])].sort().join(',') === key)) {
+        return prev;
+      }
+      return [
+        {
+          id: `cmp-${Date.now()}`,
+          title,
+          product_slugs: productSlugs,
+          created_at: new Date().toISOString(),
+        },
+        ...prev,
+      ];
+    });
+  }
+
+  function removeSavedComparisonLocal(id) {
+    setSavedComparisons((prev) => prev.filter((c) => c.id !== id));
+  }
+
+  function addPriceAlertLocal(product, targetPriceCents) {
+    setPriceAlerts((prev) => [
+      {
+        id: `alt-${Date.now()}`,
+        product: {
+          id: product.id,
+          slug: product.slug,
+          brand: product.brand,
+          name: product.name,
+          image_url: product.image_url,
+        },
+        target_price_cents: targetPriceCents,
+        created_at: new Date().toISOString(),
+      },
+      ...prev.filter((a) => a.product?.slug !== product.slug),
+    ]);
+  }
+
+  function removePriceAlertLocal(id) {
+    setPriceAlerts((prev) => prev.filter((a) => a.id !== id));
   }
 
   return (
@@ -102,12 +147,14 @@ export function CompareProvider({ children }) {
         removeFromCompare,
         toggleCompare,
         clearCompare,
+        savedComparisons,
+        saveComparisonLocal,
+        removeSavedComparisonLocal,
+        priceAlerts,
+        addPriceAlertLocal,
+        removePriceAlertLocal,
         theme,
         toggleTheme,
-        user,
-        authModalOpen,
-        setAuthModalOpen,
-        signOut,
       }}
     >
       {children}

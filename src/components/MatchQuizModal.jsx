@@ -25,7 +25,7 @@ const PRIORITIES = {
 
 export default function MatchQuizModal({ open, onClose, products }) {
   const [category, setCategory] = useState('smartphones');
-  const [maxBudgetCents, setMaxBudgetCents] = useState(120000);
+  const [maxBudgetCents, setMaxBudgetCents] = useState(12500000);
   const [priority, setPriority] = useState('value');
   const navigate = useNavigate();
 
@@ -49,7 +49,7 @@ export default function MatchQuizModal({ open, onClose, products }) {
   function handleCategoryChange(cat) {
     setCategory(cat);
     setPriority(PRIORITIES[cat][0].key);
-    setMaxBudgetCents(cat === 'laptops' ? 180000 : cat === 'headphones' ? 50000 : 120000);
+    setMaxBudgetCents(cat === 'laptops' ? 20000000 : cat === 'headphones' ? 6000000 : 13000000);
   }
 
   function handleCompareMatches() {
@@ -99,9 +99,9 @@ export default function MatchQuizModal({ open, onClose, products }) {
           <input
             type="range"
             className="range-input"
-            min={20000}
-            max={category === 'laptops' ? 220000 : category === 'headphones' ? 60000 : 140000}
-            step={5000}
+            min={1500000}
+            max={category === 'laptops' ? 22000000 : category === 'headphones' ? 6500000 : 15000000}
+            step={500000}
             value={maxBudgetCents}
             onChange={(e) => setMaxBudgetCents(Number(e.target.value))}
           />

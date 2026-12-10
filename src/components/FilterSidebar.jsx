@@ -37,9 +37,9 @@ export default function FilterSidebar({
         <input
           type="range"
           className="range-input"
-          min={20000}
-          max={priceLimitCents || 250000}
-          step={5000}
+          min={1500000}
+          max={priceLimitCents || 25000000}
+          step={500000}
           value={maxPriceCents}
           onChange={(e) => onPriceChange(Number(e.target.value))}
         />

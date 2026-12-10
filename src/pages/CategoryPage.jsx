@@ -17,7 +17,7 @@ export default function CategoryPage() {
   const [loading, setLoading] = useState(true);
 
   const [selectedBrands, setSelectedBrands] = useState([]);
-  const [maxPriceCents, setMaxPriceCents] = useState(250000);
+  const [maxPriceCents, setMaxPriceCents] = useState(25000000);
   const [minScore, setMinScore] = useState(0);
   const [booleanFilters, setBooleanFilters] = useState({});
   const [sortBy, setSortBy] = useState('score-desc');
@@ -39,10 +39,10 @@ export default function CategoryPage() {
       setProducts(prods);
       setSpecDefs(defs);
       const maxFound = Math.max(
-        100000,
+        5000000,
         ...prods.map((p) => getLowestPriceInfo(p).priceCents || 0)
       );
-      setMaxPriceCents(Math.ceil(maxFound / 5000) * 5000);
+      setMaxPriceCents(Math.ceil(maxFound / 500000) * 500000);
       setLoading(false);
     });
 
@@ -58,10 +58,10 @@ export default function CategoryPage() {
 
   const priceLimitCents = useMemo(() => {
     const maxFound = Math.max(
-      100000,
+      5000000,
       ...products.map((p) => getLowestPriceInfo(p).priceCents || 0)
     );
-    return Math.ceil(maxFound / 5000) * 5000;
+    return Math.ceil(maxFound / 500000) * 500000;
   }, [products]);
 
   const filteredProducts = useMemo(() => {

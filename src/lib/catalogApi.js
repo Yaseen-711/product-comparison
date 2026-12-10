@@ -45,7 +45,7 @@ function normalizeSupabaseProduct(row) {
       product_url: l.product_url,
       current_price_cents: l.current_price_cents,
       original_price_cents: l.original_price_cents,
-      currency: l.currency || 'USD',
+      currency: l.currency || 'INR',
       in_stock: l.in_stock,
       shipping_text: l.shipping_text,
       last_checked_at: l.last_checked_at,
@@ -179,65 +179,4 @@ export async function searchProducts(query) {
       p.brand.toLowerCase().includes(lower) ||
       p.tagline.toLowerCase().includes(lower)
   ).slice(0, 8);
-}
-
-// Saved Comparisons & Price Alerts (Supabase Auth)
-export async function fetchSavedComparisons(userId) {
-  if (!isSupabaseConfigured || !userId) return [];
-  const { data, error } = await supabase
-    .from('saved_comparisons')
-    .select('*')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false });
-  if (error) throw error;
-  return data || [];
-}
-
-export async function saveComparison(userId, title, productSlugs) {
-  if (!isSupabaseConfigured || !userId) {
-    throw new Error('Sign in with Supabase configured to save comparisons.');
-  }
-  const { data, error } = await supabase
-    .from('saved_comparisons')
-    .insert({ user_id: userId, title, product_slugs: productSlugs })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
-}
-
-export async function deleteSavedComparison(id) {
-  if (!isSupabaseConfigured) return;
-  const { error } = await supabase.from('saved_comparisons').delete().eq('id', id);
-  if (error) throw error;
-}
-
-export async function fetchPriceAlerts(userId) {
-  if (!isSupabaseConfigured || !userId) return [];
-  const { data, error } = await supabase
-    .from('price_alerts')
-    .select('*, product:products(id, name, brand, slug, image_url)')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false });
-  if (error) throw error;
-  return data || [];
-}
-
-export async function createPriceAlert(userId, productId, targetPriceCents) {
-  if (!isSupabaseConfigured || !userId) {
-    throw new Error('Sign in with Supabase configured to create price alerts.');
-  }
-  const { data, error } = await supabase
-    .from('price_alerts')
-    .insert({ user_id: userId, product_id: productId, target_price_cents: targetPriceCents })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
-}
-
-export async function deletePriceAlert(id) {
-  if (!isSupabaseConfigured) return;
-  const { error } = await supabase.from('price_alerts').delete().eq('id', id);
-  if (error) throw error;
 }
