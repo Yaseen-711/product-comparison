@@ -104,7 +104,7 @@ export default function ProductDetailPage() {
 
           <div className="surface-card" style={{ marginTop: 18 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h3 style={{ margin: 0, fontSize: '1.05rem' }}>SpecPulse Category Scores</h3>
+              <h3 style={{ margin: 0, fontSize: '1.05rem' }}>CompareKart Category Scores</h3>
               <span className="pill" style={{ fontFamily: 'var(--font-mono)', fontWeight: 800 }}>
                 Overall {overall}/100
               </span>

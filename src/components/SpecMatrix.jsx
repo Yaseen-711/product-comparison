@@ -210,7 +210,7 @@ export default function SpecMatrix({
             </tr>
 
             <tr>
-              <td className="col-label">SpecPulse Score</td>
+              <td className="col-label">CompareKart Score</td>
               {products.map((p, idx) => {
                 const sc = overallScores[idx];
                 const isBest =

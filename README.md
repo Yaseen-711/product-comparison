@@ -1,4 +1,4 @@
-# SpecPulse — Product Comparison Platform
+# CompareKart — Product Comparison Platform
 
 Compare product specifications, multi-retailer prices, 90-day price history, and value scores side-by-side. Built with **HTML5, CSS3, JavaScript, React, Vite, and Supabase**.
 

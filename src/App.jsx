@@ -25,7 +25,7 @@ export default function App() {
         <CompareTray />
         <footer className="footer">
           <div className="container">
-            SpecPulse — Built with HTML5, CSS3, React, Vite & Supabase.
+            CompareKart — Built with HTML5, CSS3, React, Vite &amp; Supabase.
           </div>
         </footer>
       </CompareProvider>

@@ -50,8 +50,8 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="brand-logo">
-          <span className="brand-mark">SP</span>
-          <span>SpecPulse</span>
+          <span className="brand-mark">CK</span>
+          <span>CompareKart</span>
         </Link>
 
         <div className="nav-search-wrap" ref={wrapRef}>

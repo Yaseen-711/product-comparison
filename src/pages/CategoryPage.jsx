@@ -128,7 +128,7 @@ export default function CategoryPage() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
-            <option value="score-desc">Sort: Highest SpecPulse Score</option>
+            <option value="score-desc">Sort: Highest CompareKart Score</option>
             <option value="value-desc">Sort: Best Value Score</option>
             <option value="price-asc">Sort: Price Low to High</option>
             <option value="price-desc">Sort: Price High to Low</option>
