@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
+
 const CompareContext = createContext(null);
 const TRAY_KEY = 'specpulse_compare_tray_v1';
 const THEME_KEY = 'specpulse_theme_v1';
 const SAVED_COMPS_KEY = 'specpulse_saved_comparisons_v1';
 const PRICE_ALERTS_KEY = 'specpulse_price_alerts_v1';
-
 function readJson(key, fallback) {
   try {
     const saved = localStorage.getItem(key);
@@ -14,7 +14,6 @@ function readJson(key, fallback) {
     return fallback;
   }
 }
-
 export function CompareProvider({ children }) {
   const [trayItems, setTrayItems] = useState(() => readJson(TRAY_KEY, []));
   const [savedComparisons, setSavedComparisons] = useState(() => readJson(SAVED_COMPS_KEY, []));
@@ -27,6 +26,7 @@ export function CompareProvider({ children }) {
     }
   });
 
+  
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
@@ -36,6 +36,7 @@ export function CompareProvider({ children }) {
     }
   }, [theme]);
 
+  
   useEffect(() => {
     try {
       localStorage.setItem(TRAY_KEY, JSON.stringify(trayItems));
