@@ -8,14 +8,12 @@ import {
 import { getLowestPriceInfo, getOverallScore } from '../lib/compareHelpers';
 import FilterSidebar from '../components/FilterSidebar';
 import ProductCard from '../components/ProductCard';
-
 export default function CategoryPage() {
   const { slug } = useParams();
   const [category, setCategory] = useState(null);
   const [products, setProducts] = useState([]);
   const [specDefs, setSpecDefs] = useState([]);
   const [loading, setLoading] = useState(true);
-
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [maxPriceCents, setMaxPriceCents] = useState(25000000);
   const [minScore, setMinScore] = useState(0);
@@ -28,7 +26,6 @@ export default function CategoryPage() {
     setSelectedBrands([]);
     setBooleanFilters({});
     setMinScore(0);
-
     Promise.all([
       fetchCategories(),
       fetchProductsByCategory(slug),
@@ -56,6 +53,7 @@ export default function CategoryPage() {
     [products]
   );
 
+  
   const priceLimitCents = useMemo(() => {
     const maxFound = Math.max(
       5000000,
