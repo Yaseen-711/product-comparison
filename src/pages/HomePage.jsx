@@ -44,15 +44,14 @@ export default function HomePage() {
   return (
     <div className="container">
       <section className="hero">
-        <span className="hero-badge">⚡ 22 Verified Tech Products • Live Spec & Price Matrix</span>
-        <h1>Compare Specs, Real Prices & Value Before You Buy</h1>
+        <h1>Every Spec, Price &amp; Trade-Off—Side by Side.</h1>
         <p>
-          Pick any 2 to 4 smartphones, laptops, or headphones to compare specifications side-by-side,
-          spot key differences instantly, and track 90-day price history across stores.
+          Compare smartphones, laptops, and audio gear across verified specifications, live Indian
+          store prices, and 90-day price trends before you buy.
         </p>
         <div className="hero-actions">
           <button type="button" className="btn btn-primary" onClick={() => setQuizOpen(true)}>
-            ✨ Find Your Match Quiz
+            Find Your Match Quiz
           </button>
           <Link to="/compare?products=apple-iphone-16-pro,samsung-galaxy-s25-ultra" className="btn btn-secondary">
             Sample Comparison: iPhone 16 Pro vs S25 Ultra

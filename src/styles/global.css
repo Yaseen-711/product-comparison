@@ -76,6 +76,10 @@ select {
   border-bottom: 1px solid var(--border);
 }
 
+[data-theme='dark'] .navbar {
+  backdrop-filter: none;
+}
+
 .navbar-inner {
   display: flex;
   align-items: center;
@@ -98,7 +102,7 @@ select {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  background: var(--accent);
   color: #fff;
   display: grid;
   place-items: center;
